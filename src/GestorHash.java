@@ -1,0 +1,59 @@
+import java.util.HashMap;
+import java.util.Map;
+
+public class GestorHash {
+    private Map<String, Usuario> mapaUsuarios;
+
+    public GestorHash() {
+        this.mapaUsuarios = new HashMap<>();
+    }
+
+    public void agregarUsuario(Usuario usuario) {
+        int pos = funcionHash(usuario.getId());
+
+        // Guardas el usuario en esa posición del arreglo
+        tabla[pos] = usuario;
+
+        // Imprimes la confirmación directamente desde el Gestor
+        System.out.println("Guardando a " + usuario.getNombre() + " (ID: " + usuario.getId() + ") en el índice Hash: " + pos);
+    }
+
+    public Usuario buscarPorId(String id) {
+        return mapaUsuarios.get(id); // Retorna null si no existe
+    }
+
+    private int funcionHash(String clave) {
+        int[] primos = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97};
+        int sumaHash = 0;
+
+        for (int i = 0; i < clave.length(); i++) {
+            char c = clave.charAt(i);
+            sumaHash = sumaHash + (clave.charAt(i)*primos[i]);
+        }
+        indice = Math.abs(sumaHash) % stabla;
+        return indice;
+    }
+
+    public boolean existeId(String id) {
+        return mapaUsuarios.containsKey(id);
+    }
+
+    public boolean eliminarUsuario(String id) {
+        if (mapaUsuarios.containsKey(id)) {
+            mapaUsuarios.remove(id);
+            return true;
+        }
+        return false;
+    }
+
+    public void mostrarTodos() {
+        if (mapaUsuarios.isEmpty()) {
+            System.out.println("La tabla hash está vacía.");
+            return;
+        }
+        System.out.println("\n--- LISTA DE USUARIOS EN TABLA HASH ---");
+        for (Map.Entry<String, Usuario> entry : mapaUsuarios.entrySet()) {
+            System.out.println("Clave (ID): " + entry.getKey() + " => Valor: " + entry.getValue());
+        }
+    }
+}
