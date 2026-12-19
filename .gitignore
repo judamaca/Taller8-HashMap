@@ -1,0 +1,20 @@
+# Entornos virtuales y cache de Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secretos y claves API (CRITICO: nunca los subas)
+.env
+
+# Modelos pesados o datasets grandes (>100 MB)
+*.pt
+*.pth
+*.pkl
+data/raw/
+
+# Configuracion de editores y sistema
+.vscode/
+.idea/
+Thumbs.db
