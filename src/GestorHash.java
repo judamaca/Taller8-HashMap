@@ -3,20 +3,22 @@ import java.util.Map;
 
 public class GestorHash {
     private Map<String, Usuario> mapaUsuarios;
-    private Usuario[] tabla;
+    private Node[] tabla;
     private int stabla;
 
     public GestorHash() {
         this.mapaUsuarios = new HashMap<>();
         this.stabla = 11;
-        this.tabla = new Usuario[stabla];
+        this.tabla = new Node[stabla];
     }
 
     public void agregarUsuario(Usuario usuario) {
         int pos = funcionHash(usuario.getId());
 
         // Guardas el usuario en esa posición del arreglo
-        tabla[pos] = usuario;
+        Node nuevo = new Node(usuario);
+        nuevo.next = tabla[pos];
+        tabla[pos] = nuevo;
 
         // Imprimes la confirmación directamente desde el Gestor
         System.out.println("Guardando a " + usuario.getNombre() + " (ID: " + usuario.getId() + ") en el índice Hash: " + pos);
@@ -24,7 +26,14 @@ public class GestorHash {
 
     public Usuario buscarPorId(String id) {
         int pos = funcionHash(id);
-        return tabla[pos]; // Retorna null si no existe
+        Node actual = tabla[pos];
+        while  (actual != null) {
+            if (actual.user.getId().equals(id)) {
+                return actual.user;
+            }
+            actual = actual.next;
+        }
+        return null; // Retorna null si no existe
     }
 
     private int funcionHash(String clave) {
