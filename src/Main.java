@@ -3,10 +3,10 @@ public class Main {
 
         GestorHash gestor = new GestorHash();
 
-        Usuario u1 = new Usuario("A1", "Carlos");
+        Usuario u1 = new Usuario("A1", "Carlos", "juan@email.com");
 
         gestor.agregarUsuario(u1);
 
-        System.out.println("Guardando a " + u1.getNombre() + " con ID: " + u1.getId());
+        System.out.println("Buscando A1: " + gestor.buscarPorId("A1"));
     }
 }

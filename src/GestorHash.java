@@ -3,9 +3,13 @@ import java.util.Map;
 
 public class GestorHash {
     private Map<String, Usuario> mapaUsuarios;
+    private Usuario[] tabla;
+    private int stabla;
 
     public GestorHash() {
         this.mapaUsuarios = new HashMap<>();
+        this.stabla = 11;
+        this.tabla = new Usuario[stabla];
     }
 
     public void agregarUsuario(Usuario usuario) {
@@ -19,7 +23,8 @@ public class GestorHash {
     }
 
     public Usuario buscarPorId(String id) {
-        return mapaUsuarios.get(id); // Retorna null si no existe
+        int pos = funcionHash(id);
+        return tabla[pos]; // Retorna null si no existe
     }
 
     private int funcionHash(String clave) {
@@ -30,7 +35,7 @@ public class GestorHash {
             char c = clave.charAt(i);
             sumaHash = sumaHash + (clave.charAt(i)*primos[i]);
         }
-        indice = Math.abs(sumaHash) % stabla;
+        int indice = Math.abs(sumaHash) % stabla;
         return indice;
     }
 
