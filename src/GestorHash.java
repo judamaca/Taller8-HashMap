@@ -2,18 +2,24 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class GestorHash {
-    private Map<String, Usuario> mapaUsuarios;
     private Node[] tabla;
     private int stabla;
 
     public GestorHash() {
-        this.mapaUsuarios = new HashMap<>();
         this.stabla = 11;
         this.tabla = new Node[stabla];
     }
 
     public void agregarUsuario(Usuario usuario) {
         int pos = funcionHash(usuario.getId());
+        Node actual = tabla[pos];
+        while  (actual != null) {
+            if (actual.user.getId().equals(usuario.getId())) {
+                actual.user = usuario;
+                return;
+            }
+            actual = actual.next;
+        }
 
         // Guardas el usuario en esa posición del arreglo
         Node nuevo = new Node(usuario);
