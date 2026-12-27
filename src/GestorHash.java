@@ -44,8 +44,7 @@ public class GestorHash {
         int sumaHash = 0;
 
         for (int i = 0; i < clave.length(); i++) {
-            char c = clave.charAt(i);
-            sumaHash = sumaHash + (clave.charAt(i)*primos[i]);
+            sumaHash = sumaHash + (clave.charAt(i)*primos[i % primos.length]);
         }
         int indice = Math.abs(sumaHash) % stabla;
         return indice;
@@ -80,12 +79,17 @@ public class GestorHash {
 
     public void mostrarTodos() {
         System.out.println("\n--- LISTA DE USUARIOS EN TABLA HASH ---");
+        boolean vacia = true;
         for (int i = 0; i < stabla; i++) {
             Node actual = tabla[i];
             while  (actual != null) {
                 System.out.println("Clave (ID): " + actual.user.getId() + " => Valor: " + actual.user.getNombre());
+                vacia = false;
                 actual = actual.next;
             }
+        }
+        if (vacia) {
+            System.out.println("La tabla hash está vacía.");
         }
     }
 }
