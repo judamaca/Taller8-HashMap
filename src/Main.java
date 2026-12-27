@@ -16,5 +16,11 @@ public class Main {
         System.out.println("Buscando Z9: " + gestor.buscarPorId("Z9"));
         System.out.println("Buscando B6: " + gestor.buscarPorId("B6"));
 
+        gestor.eliminarUsuario("B6");
+        gestor.eliminarUsuario("D1");
+        gestor.eliminarUsuario("A3");
+        gestor.eliminarUsuario("A3");
+        gestor.mostrarTodos();
+
     }
 }

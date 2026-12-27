@@ -1,6 +1,3 @@
-import java.util.HashMap;
-import java.util.Map;
-
 public class GestorHash {
     private Node[] tabla;
     private int stabla;
@@ -55,25 +52,40 @@ public class GestorHash {
     }
 
     public boolean existeId(String id) {
-        return mapaUsuarios.containsKey(id);
+        return buscarPorId(id) != null;
     }
 
     public boolean eliminarUsuario(String id) {
-        if (mapaUsuarios.containsKey(id)) {
-            mapaUsuarios.remove(id);
+        int pos = funcionHash(id);
+        Node actual = tabla[pos];
+
+        if (tabla[pos] == null) {
+            return false;
+        }
+
+        if (actual.user.getId().equals(id)) {
+            tabla[pos] = actual.next;
             return true;
+        }
+
+        while  (actual.next != null) {
+            if (actual.next.user.getId().equals(id)) {
+                actual.next = actual.next.next;
+                return true;
+            }
+            actual = actual.next;
         }
         return false;
     }
 
     public void mostrarTodos() {
-        if (mapaUsuarios.isEmpty()) {
-            System.out.println("La tabla hash está vacía.");
-            return;
-        }
         System.out.println("\n--- LISTA DE USUARIOS EN TABLA HASH ---");
-        for (Map.Entry<String, Usuario> entry : mapaUsuarios.entrySet()) {
-            System.out.println("Clave (ID): " + entry.getKey() + " => Valor: " + entry.getValue());
+        for (int i = 0; i < stabla; i++) {
+            Node actual = tabla[i];
+            while  (actual != null) {
+                System.out.println("Clave (ID): " + actual.user.getId() + " => Valor: " + actual.user.getNombre());
+                actual = actual.next;
+            }
         }
     }
 }
